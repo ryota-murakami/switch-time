@@ -8,14 +8,14 @@ Roadmap and decisions live in the epic [#1](https://github.com/laststance/switch
 
 | Path              | Package               | Purpose                                                                                                                                              |
 | ----------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apps/app`        | `@switch-time/app`    | Expo SDK 57 universal app (Expo Router, `src/app/`), `expo export -p web` → `dist/` for the DigitalOcean static site                                 |
-| `apps/api`        | `@switch-time/api`    | Hono 4 + oRPC 1.15 API: `GET /api/healthz`, RPC at `/api/rpc/*`, Better Auth at `/api/auth/*`, Drizzle ORM 1.0 RC + `pg`                             |
+| `apps/app`        | `@switch-time/app`    | Expo SDK 58 universal app (Expo Router, `src/app/`), `expo export -p web` → `dist/` for the DigitalOcean static site                                 |
+| `apps/api`        | `@switch-time/api`    | Hono 5 + oRPC 1.17 API: `GET /api/healthz`, RPC at `/api/rpc/*`, Better Auth at `/api/auth/*`, Drizzle ORM 1.0 RC + `pg`                             |
 | `packages/shared` | `@switch-time/shared` | Activity palette, default activities and Zod schemas for app and API (consumed from MVP-08/MVP-13 on); pinned to `design-system/theme.json` by tests |
 
 ## Prerequisites
 
 - Node.js `26.10.0` (`.node-version`; use fnm/nodenv/Volta)
-- pnpm `12.30.1` — pinned in `packageManager`. pnpm 10+ downloads and runs the pinned version by default ([`pmOnFail: download`](https://pnpm.io/settings/cli#pmonfail)); if yours does not, install it explicitly with `npm install -g pnpm@12.3.4` (Node 25+ no longer bundles Corepack; `npm install -g corepack && corepack enable` also works). CI installs it through `pnpm/setup` in `.github/actions/prepare`.
+- pnpm `12.30.1` — pinned in `packageManager`. pnpm 10+ downloads and runs the pinned version by default ([`pmOnFail: download`](https://pnpm.io/settings/cli#pmonfail)); if yours does not, install it explicitly with `npm install -g pnpm@12.30.1` (Node 25+ no longer bundles Corepack; `npm install -g corepack && corepack enable` also works). CI installs it through `pnpm/setup` in `.github/actions/prepare`.
 - Docker with Compose v2.24+ (`compose.yaml` uses `env_file: required: false`) — only for the local backend below
 
 ```sh
@@ -27,7 +27,7 @@ pnpm check
 
 | Command                                         | What it does                                                                          |
 | ----------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `pnpm typecheck`                                | `tsc` in every workspace package (TypeScript `~6.0.3`, same pin as Expo SDK 57)       |
+| `pnpm typecheck`                                | `tsc` in every workspace package (TypeScript `~6.0.3`, same pin as Expo SDK 58)       |
 | `pnpm lint`                                     | ESLint 10 flat config: `eslint-config-ts-prefixer` + React Compiler-aware React rules |
 | `pnpm format:check`                             | Prettier (`singleQuote`, no semicolons); `pnpm format` writes                         |
 | `pnpm test`                                     | Vitest in every package                                                               |
