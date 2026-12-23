@@ -266,7 +266,7 @@ export function zoneRowState(
 }
 
 /** A タイムゾーン sheet row's sub line and the name a screen reader says for it. */
-export type ZoneOptionText = { sub: string; label: string }
+type ZoneOptionText = { sub: string; label: string }
 
 /**
  * A row's sub line (`アメリカ合衆国 · UTC-4`) and its spoken name (`ニューヨーク、アメリカ合衆国、UTC-4`), never the raw id.

@@ -15,7 +15,7 @@ Roadmap and decisions live in the epic [#1](https://github.com/laststance/switch
 ## Prerequisites
 
 - Node.js `26.10.0` (`.node-version`; use fnm/nodenv/Volta)
-- pnpm `12.3.4` — pinned in `packageManager`. pnpm 10+ downloads and runs the pinned version by default ([`pmOnFail: download`](https://pnpm.io/settings/cli#pmonfail)); if yours does not, install it explicitly with `npm install -g pnpm@12.3.4` (Node 25+ no longer bundles Corepack; `npm install -g corepack && corepack enable` also works). CI installs it through `pnpm/setup` in `.github/actions/prepare`.
+- pnpm `12.30.1` — pinned in `packageManager`. pnpm 10+ downloads and runs the pinned version by default ([`pmOnFail: download`](https://pnpm.io/settings/cli#pmonfail)); if yours does not, install it explicitly with `npm install -g pnpm@12.3.4` (Node 25+ no longer bundles Corepack; `npm install -g corepack && corepack enable` also works). CI installs it through `pnpm/setup` in `.github/actions/prepare`.
 - Docker with Compose v2.24+ (`compose.yaml` uses `env_file: required: false`) — only for the local backend below
 
 ```sh
