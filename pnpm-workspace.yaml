@@ -21,8 +21,12 @@ allowBuilds:
 
 # Keep auto-installed native peers aligned with the Expo SDK 58 bundle.
 overrides:
-  '@react-native/metro-config': 0.88.1
+  '@react-native/metro-config': 0.88.2
   react-native-reanimated: 4.7.1
-  react-native-worklets: 0.13.0
+  react-native-worklets: 0.13.3
   expo-linking: 58.0.17
   'node-forge@<1.4.1': '1.4.1'
+  # GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr: css-select 5 (react-native-svg) still asks for domutils 3.
+  'domutils@<4.1.0': '4.1.2'
+  # The advisory for plist <5.0.1: simple-plist (Expo config plugins) still asks for plist 3.
+  'plist@<5.0.1': '6.0.1'
