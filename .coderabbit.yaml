@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 # Kept in en-US on purpose: the coderabbit-resolver scripts pattern-match CodeRabbit's English rate-limit notices.
 language: 'en-US'
+# Values this file leaves out come from the CodeRabbit organization settings.
+inheritance: true
 reviews:
   profile: 'chill'
   # Findings are posted as "request changes"; once every comment is resolved CodeRabbit approves the PR itself.
