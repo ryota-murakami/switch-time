@@ -37,7 +37,7 @@
     "eslint-config-ts-prefixer": "5.1.0",
     "eslint-import-resolver-node": "^0.4.0",
     "eslint-plugin-react-hooks": "7.1.1",
-    "fallow": "3.59.1",
+    "fallow": "4.0.1",
     "husky": "9.1.7",
     "lint-staged": "17.7.1",
     "prettier": "3.10.3",
