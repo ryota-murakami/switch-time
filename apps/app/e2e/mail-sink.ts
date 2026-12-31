@@ -3,7 +3,7 @@ import { simpleParser } from 'mailparser'
 import { SMTPServer } from 'smtp-server'
 
 /** One mail the API handed to the sink. */
-export type SunkMail = { to: string; subject: string; text: string }
+type SunkMail = { to: string; subject: string; text: string }
 
 /** A running sink: what it caught so far, and how to stop it. */
 export type MailSink = {

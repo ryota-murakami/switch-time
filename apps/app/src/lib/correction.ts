@@ -43,7 +43,7 @@ type ListByDayAnswer = Awaited<
 export type ListedDay = Omit<ListByDayAnswer, 'carriedOutRun'> &
   Partial<Pick<ListByDayAnswer, 'carriedOutRun'>>
 /** What a row is drawn with; `color` null is detox, which has no colour of its own (outlined, never filled). */
-export type CorrectionActivity = Pick<ActivityRow, 'id' | 'name' | 'iconKey'> &
+type CorrectionActivity = Pick<ActivityRow, 'id' | 'name' | 'iconKey'> &
   Partial<Pick<ActivityRow, 'archivedAt'>> & {
     color: ActivityRow['color'] | null
   }
@@ -57,7 +57,7 @@ export type DaySnapshot = ReplaceDayInput['rows']
  * `nowBound`: the range ends a quarter short of now (the clock-skew margin), not at the record's end or 24:00, so a middle
  * minute sits near the record's start rather than in its middle.
  */
-export type CutRange = {
+type CutRange = {
   min: number
   max: number
   initial: number
@@ -114,10 +114,10 @@ export type CorrectionRow = {
 }
 
 /** A record as the idle rule measures it: its whole length, and its activity (null is detox, which is never idle). */
-export type MeasuredRecord = { activityId: string | null; length: number }
+type MeasuredRecord = { activityId: string | null; length: number }
 
 /** A record a ±15 min step resizes: its activity, and its whole length before and after the step. */
-export type ResizedRecord = {
+type ResizedRecord = {
   activityId: string | null
   before: number
   after: number
@@ -128,7 +128,7 @@ export type ResizedRecord = {
  * never moves or merges). A merge keeps `kept`'s activity over both records' spans. A step resizes the previous record (null
  * for the first record ever) and the row itself, since the one's end is the other's start.
  */
-export type Reshapes = {
+type Reshapes = {
   mergePrevious: { kept: MeasuredRecord; gone: MeasuredRecord } | null
   mergeNext: { kept: MeasuredRecord; gone: MeasuredRecord } | null
   moveEarlier: { prev: ResizedRecord | null; row: ResizedRecord } | null
@@ -559,7 +559,7 @@ export function dayBaseline(
  * The day as the sheet listed it when an edit's button was pressed: the baseline the edit sends ({@link dayBaseline}), and
  * every listed row, which a busy day's baseline leaves out but its 「元に戻す」 still writes back ({@link undoSlotFor}).
  */
-export type PressedDay = { baseline: DayBaseline; rows: DayRow[] }
+type PressedDay = { baseline: DayBaseline; rows: DayRow[] }
 
 /**
  * {@link PressedDay} for the list the button was pressed on. Called by the sheet's edits at the press.
@@ -647,7 +647,7 @@ export function dayTitle(day: string, today: string): string {
 export const CUT_STEPS = [-60, -15, 15, 60] as const
 export type CutStepMinutes = (typeof CUT_STEPS)[number]
 /** The time the user stepped 区切る時刻 to, and on which row; the panel keeps it in local state. */
-export type ChosenCut = { id: string; at: number }
+type ChosenCut = { id: string; at: number }
 /**
  * The cut time a row's panel opens with: the range's middle as it is when the panel mounts, kept as a choice so
  * today's clock, which moves the range's end and so its middle, never shifts the time under the user's finger.
@@ -718,7 +718,7 @@ const sameCutView = (held: CutView | null, live: CutView): boolean =>
   held.notes.every((note, index) => note === live.notes[index])
 
 /** What the 区切る時刻 row draws: the cut time (null = no cut), its readout, and where each step lands (null = disabled). */
-export type CutStepper = {
+type CutStepper = {
   at: number | null
   label: string
   targets: Record<CutStepMinutes, number | null>
@@ -818,7 +818,7 @@ export function noteDayClass(
 }
 
 /** 'idle': the cut turns idle time into counted time; 'unmeasured': the day becomes 計測できた日. */
-export type TotalsEffect = 'idle' | 'unmeasured'
+type TotalsEffect = 'idle' | 'unmeasured'
 
 /**
  * Whether a cut at `at` takes time out of the idle count: the whole record is over the threshold, and at least one of
@@ -894,7 +894,7 @@ export function cutNotes(
 }
 
 /** The idle lines of one row's panel: under the merge buttons, and under 開始時刻 (one per record a step moves across the line). */
-export type IdleNotes = { merge: string | null; move: string[] }
+type IdleNotes = { merge: string | null; move: string[] }
 
 // Detox is recorded to nothing, so it is neither counted nor idle; any activity record over the threshold is idle.
 const isCounted = (
@@ -1044,7 +1044,7 @@ export type UndoSlot =
  * `replaceDay` deletes the day's rows and writes them back under new ids, so only the start finds it again. null: nothing
  * to select.
  */
-export type Reselect = { id: string } | { startedAt: number } | null
+type Reselect = { id: string } | { startedAt: number } | null
 
 /**
  * The sheet's edits, as far as the undo cares, with the row the procedure returned: `cut` is 「ここで分割」 on any row. A
@@ -1326,11 +1326,11 @@ export function reselectedRow(
 }
 
 /** `switches.changeActivity`'s input; `revision` makes the write conditional on no other write having reached the record. */
-export type ChangeActivityInput = Parameters<
+type ChangeActivityInput = Parameters<
   AppRouterClient['switches']['changeActivity']
 >[0]
 /** The call 「元に戻す」 makes for a slot; `reselect` is the row to select once the day undo lands ({@link reselectedRow}). */
-export type UndoRequest =
+type UndoRequest =
   | {
       procedure: 'replaceDay'
       input: ReplaceDayInput
@@ -1508,7 +1508,7 @@ function isMalformedAnswer(error: ORPCError<string, unknown>): boolean {
 }
 
 /** The kinds {@link failureKind} tells apart. */
-export type FailureKind =
+type FailureKind =
   'uncertain' | 'refused' | 'unauthorized' | 'invalid' | 'failed'
 
 /**

@@ -13,7 +13,7 @@ const LINK_EXPIRED_ERROR =
   'リンクの期限が切れています。サインインすると、確認メールをもう一度お送りします'
 
 /** How a mailed link or a finished reset sent the user back to sign-in: what its query says. */
-export type SignInArrival = 'verified' | 'reset' | 'link-failed'
+type SignInArrival = 'verified' | 'reset' | 'link-failed'
 
 /**
  * Reads how the user came to sign-in from its query: the confirmation link ends at `?verified=1` (or `?error=…` when it is used up),

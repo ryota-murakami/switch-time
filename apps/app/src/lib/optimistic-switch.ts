@@ -18,7 +18,7 @@ type ConfirmedState = { value: CurrentShown }
  * What a tap's `onMutate` hands to its `onSuccess`, `onError` and `onSettled`: the cached row it placed, to tell whether the display
  * is still its own, and the confirmed state of the session it was made in, which {@link isLastTap} compares with the current one.
  */
-export type TapContext = { placed: CurrentShown; confirmed: ConfirmedState }
+type TapContext = { placed: CurrentShown; confirmed: ConfirmedState }
 
 // The last state the server confirmed, per client: an object held in a WeakMap, not a module `let` (the React Compiler folds such
 // an alias into a comparison with itself).

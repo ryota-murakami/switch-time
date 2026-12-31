@@ -9,7 +9,7 @@ import { failureKind, failureMessage, refusalReason } from './correction'
 import { DETOX } from './detox'
 
 /** What Home renders when it has no state to show: the retry notice, the first-launch screen, or the bare frame. */
-export type HomeFallback = 'error' | 'first-launch' | 'loading'
+type HomeFallback = 'error' | 'first-launch' | 'loading'
 
 /**
  * Picks Home's fallback screen. First launch is exactly "the fetch succeeded and there is no current state", so a failed or
@@ -49,13 +49,13 @@ export function homeReady({
 }
 
 /** The two lines under the hero's subtext on the last day a detox run measures, or a day it no longer does (pen `ST Phone / ホーム・detox の状態`). */
-export type HeroNotice = { title: string; body: string }
+type HeroNotice = { title: string; body: string }
 
 /**
  * Which detox notice the hero shows: `last-day` on the run's last measured day ({@link detoxLastDay}), `stopped` on a day it
  * no longer measures ({@link detoxStopped}), null otherwise.
  */
-export type DetoxNotice = 'last-day' | 'stopped' | null
+type DetoxNotice = 'last-day' | 'stopped' | null
 
 /**
  * What the hero shows for the current state; `color` null is detox, which has no colour of its own. `notice` is null except on a

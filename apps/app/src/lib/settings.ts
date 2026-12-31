@@ -10,7 +10,7 @@ import type { ActivityRow } from './orpc'
 import { canonicalZone, zoneLabel } from './time-zones'
 
 /** One `settings.get` answer: the user's row. */
-export type Settings = Awaited<ReturnType<AppRouterClient['settings']['get']>>
+type Settings = Awaited<ReturnType<AppRouterClient['settings']['get']>>
 
 /** The row's own column defaults: what every screen shows until `settings.get` has answered (and while signed out). */
 export const SETTINGS_DEFAULTS: Pick<
@@ -41,7 +41,7 @@ export const SETTINGS_REFETCH_ROUTERS = [
 ] as const
 
 /** What {@link useTimeZoneSync} does with the device's zone: write it to the account, only remember it, or nothing. */
-export type ZoneSyncAction = 'write' | 'record' | 'none'
+type ZoneSyncAction = 'write' | 'record' | 'none'
 
 /**
  * The zone write a settings mutation last sent, when it failed: its variables, undefined otherwise. The failure holds only for

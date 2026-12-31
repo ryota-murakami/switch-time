@@ -1,5 +1,5 @@
 /** What a web sheet's keydown does with Tab: move focus to this index among the dialog's controls, or leave Tab to the browser. */
-export type TrappedFocus = number | 'browser'
+type TrappedFocus = number | 'browser'
 
 /**
  * Keeps Tab inside an open sheet on the web: past the last control it wraps to the first, before the first to the last, and

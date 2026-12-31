@@ -64,7 +64,7 @@ export function countSwitches(list: DayList | undefined): number {
 }
 
 /** One 「今日の流れ」 legend entry; `color` null is detox, drawn as the solid `sub` outlined square its spans use on the bar. */
-export type LegendEntry = { id: string; name: string; color: string | null }
+type LegendEntry = { id: string; name: string; color: string | null }
 
 /**
  * The 24-h bar's legend: every activity with a span today, in list order, plus detox last when a span was recorded to nothing
@@ -89,10 +89,10 @@ export function legendEntries(
  * a `min-w-*` the size of the corner's radius, so it is never narrower than the corner, and the classes that draw it above the
  * span next to it, over the track's own colour, so that neighbour does not cover the width it gained.
  */
-export type BarCorners = { first: string; last: string; endSpan: string }
+type BarCorners = { first: string; last: string; endSpan: string }
 
 /** Where a span sits on its bar: its classes and its absolute placement, in percent of the bar. */
-export type SpanBox = {
+type SpanBox = {
   className: string
   style: { left?: `${number}%`; right?: 0; width: `${number}%` }
 }

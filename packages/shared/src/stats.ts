@@ -1,13 +1,13 @@
 import { addDays, dayBounds, localDay } from './time'
 
 /** What the stats helpers need from a `switches` row; `startedAt` in epoch ms, `activityId` null = detox (recorded to no activity). */
-export type SwitchLike = {
+type SwitchLike = {
   id: string
   activityId: string | null
   startedAt: number
 }
 
-export type Segment = {
+type Segment = {
   switchId: string
   /** null = detox: drawn like any span, left out of `totals` (History's 状態別 sums the days' `detoxMs` instead). */
   activityId: string | null
@@ -284,7 +284,7 @@ export type DayFacts = {
   autoExcludeUnusedDays: boolean
 }
 
-export type DayStatus = { measured: boolean; excluded: ExcludedReason | null }
+type DayStatus = { measured: boolean; excluded: ExcludedReason | null }
 
 /**
  * Whether a day counts (計測できた日) or is 計測なし / 除外, per issue #13; the streak walks over it.
